@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --aps-bg: #F8FAFC;
+    --aps-surface: #FFFFFF;
+    --aps-primary: #0F172A;
+    --aps-primary-hover: #1E293B;
+    --aps-safety: #F97316;
+    --aps-quality: #2563EB;
+    --aps-env: #16A34A;
+    --aps-border: #E2E8F0;
+    --aps-text: #0F172A;
+    --aps-text-muted: #475569;
+}
+
+body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: var(--aps-bg);
+    color: var(--aps-text);
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+@layer base {
+    :root {
+        --background: 210 40% 98%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 222 47% 11%;
+        --primary-foreground: 210 40% 98%;
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 222 47% 11%;
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+        --accent: 24 95% 53%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 24 95% 53%;
+        --chart-1: 24 95% 53%;
+        --chart-2: 217 91% 60%;
+        --chart-3: 142 71% 45%;
+        --chart-4: 199 89% 48%;
+        --chart-5: 340 82% 52%;
+        --radius: 0.5rem;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; }
+}
+
+/* Sidebar styles */
+.sidebar-dark {
+    background: #0F172A;
+    color: #CBD5E1;
+}
+.sidebar-item {
+    @apply flex items-center gap-3 px-4 py-2.5 text-sm rounded-md transition-all duration-150;
+    color: #94A3B8;
+}
+.sidebar-item:hover {
+    color: #F8FAFC;
+    background: rgba(255,255,255,0.04);
+}
+.sidebar-item.active {
+    color: #FFFFFF;
+    background: rgba(249,115,22,0.12);
+    border-left: 3px solid #F97316;
+    padding-left: calc(1rem - 3px);
+}
+
+/* A4 preview */
+.a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm 16mm;
+    background: #fff;
+    color: #0F172A;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+}
+.a4-page table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+.a4-page th, .a4-page td { border: 1px solid #334155; padding: 4px 6px; vertical-align: top; }
+.a4-page th { background: #E2E8F0; font-weight: 600; text-align: left; font-size: 9.5pt; }
+.a4-page h4 { margin: 12px 0 6px; font-size: 11pt; background: #0F172A; color: #fff; padding: 4px 8px; font-family: 'Outfit', sans-serif; }
+.a4-page .editable:focus { outline: 2px dashed #F97316; outline-offset: 2px; background: #FFF7ED; }
+.a4-scale-wrap {
+    transform-origin: top center;
+    transform: scale(0.75);
+}
+
+/* Matrix table */
+.matrix-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 11px;
+}
+.matrix-table thead th {
+    position: sticky;
+    top: 0;
+    background: #0F172A;
+    color: #F8FAFC;
+    z-index: 20;
+    font-weight: 600;
+    border-right: 1px solid #1E293B;
+    padding: 10px 8px;
+    white-space: nowrap;
+}
+.matrix-table thead th.role-head {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    min-width: 28px;
+    height: 140px;
+    padding: 8px 4px;
+    font-size: 10px;
+}
+.matrix-table tbody td {
+    border-right: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 6px 8px;
+    background: #fff;
+}
+.matrix-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+.matrix-table .sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    background: inherit !important;
+    border-right: 2px solid #CBD5E1;
+    min-width: 260px;
+    max-width: 260px;
+}
+.matrix-table thead th.sticky-col { z-index: 30; background: #0F172A; }
+
+.access-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+}
+.access-A { background: #DC2626; }
+.access-X { background: #2563EB; }
+.access-L { background: #64748B; }
+.access-PQ { background: #F97316; }
+.access-empty { background: #F1F5F9; color: #CBD5E1; }
+
+/* Print */
+@media print {
+    body * { visibility: hidden; }
+    .print-area, .print-area * { visibility: visible; }
+    .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+    .a4-scale-wrap { transform: none !important; }
+    .no-print { display: none !important; }
+}
+
+/* Scroll container style */
+.matrix-scroll {
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #0F172A 0%, #F97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
